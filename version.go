@@ -1,6 +1,6 @@
 /* -----------------------------------------------------------------
  *					L o r d  O f   S c r i p t s (tm)
- *				  Copyright (C)2025 Dídimo Grimaldo T.
+ *				  Copyright (C)2025-2026 Dídimo Grimaldo T.
  *							  goAsk
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Console Input for command-line applications.
@@ -18,7 +18,7 @@ import (
  *							G l o b a l s
  *-----------------------------------------------------------------*/
 const (
-	MANUAL_VERSION string = "1.1.1" // in case vcsVersion not injected during link phase
+	MANUAL_VERSION string = "1.1.2" // in case vcsVersion not injected during link phase
 
 	// Useful Unicode Characters
 	CHR_COPYRIGHT       = '\u00a9'      // ©

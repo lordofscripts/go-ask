@@ -55,7 +55,7 @@ func (is InputSelection) String() string {
 
 // utility method to format a chosen option
 func (is InputSelection) Chosen() string {
-	return fmt.Sprintf("%c %s", goask.ICON_WHITE_RIGHT, is.Text)
+	return fmt.Sprintf("·%c %s", goask.ICON_WHITE_RIGHT, is.Text)
 }
 
 /* ----------------------------------------------------------------
@@ -121,6 +121,6 @@ func SelectOptions(prompt string, options []InputSelection) int {
 		}
 	}
 
-	fmt.Printf("%c %d\n", goask.ICON_WHITE_RIGHT, selected)
+	fmt.Printf("·%c %d\n", goask.ICON_WHITE_RIGHT, selected)
 	return selected
 }

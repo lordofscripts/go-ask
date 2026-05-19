@@ -149,7 +149,7 @@ func (r *InputRequest[T]) Read() T {
 			}
 
 			result, _ := any(value).(int)
-			fmt.Printf("%c %d\n", goask.ICON_WHITE_RIGHT, result)
+			fmt.Printf("·%c %d\n", goask.ICON_WHITE_RIGHT, result)
 			return nil
 		}
 		err := requestInteger()
@@ -169,7 +169,7 @@ func (r *InputRequest[T]) Read() T {
 			value = any(str).(T)
 		}
 		result, _ := any(value).(string)
-		fmt.Printf("%c %s\n", goask.ICON_WHITE_RIGHT, result)
+		fmt.Printf("·%c %s\n", goask.ICON_WHITE_RIGHT, result)
 
 	case rune:
 		fmt.Printf("%s [%c]: ", r.Prompt, v)
@@ -184,7 +184,7 @@ func (r *InputRequest[T]) Read() T {
 			}
 		}
 		result, _ := any(value).(rune)
-		fmt.Printf("%c %c\n", goask.ICON_WHITE_RIGHT, result)
+		fmt.Printf("·%c %c\n", goask.ICON_WHITE_RIGHT, result)
 
 	default:
 		panic("I don't know that type")
