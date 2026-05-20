@@ -42,17 +42,32 @@ on the type you choose to ask.
 > value := request.Ask().AsInt()
 > fmt.Printf("The answer was %d (%d)\n", value, request.Answer())
 
+Or alternatively you can create an `InputRequest` of the given generic 
+type `int|rune|string` and specify a list of accepted values. Note that
+for runes and strings it is case-sensitive.
+
+> // ask a (Y)es or (N)o question
+> request := ask.NewRuneInputRequest("Enter value", 'N', 'Y', 'N')
+> value := request.Ask().AsRune()
+> fmt.Printf("The answer was %c (%c)\n", value, request.Answer())
+
 One way to construct a multiple-choice question is via the `ask.InputSelection`
 type. It lets you define its numerical id/value and its corresponding text
 to be displayed. Then you can use the 
 
 > options := []InputSelection{
->   ask.NewInputSelection(0, "Cancel"),
->   ask.NewInputSelection1, "Colored"),
->   ask.NewInputSelection2, "Black & White"),
+>   ask.NewInputSelection(0, "Cancel", color.None),
+>   ask.NewInputSelection1, "Colored", color.Blue),
+>   ask.NewInputSelection2, "Black & White", color.Black),
 > }
-> nr := ask.SelectOptions("Please choose", options)
-> fmt.Printf("You selected #%d: %s\n", nr, options[nr].Chosen())
+> nr, value := ask.SelectOptions("Please choose", options)
+> attachedValue := value.(Color)
+> fmt.Printf("You selected #%d: %s tag:%v\n", nr, options[nr].Chosen(), attachedValue)
+
+Notice the 3rd parameter to `NewInputSelection` is variadic. However, it is optional
+and if given only the first variadic argument is used. It helps if you need inputs
+where the logical value differs from the display value representation. If you
+use that, you can retrieve it with the `InputSelection.GetTagValue()` method.
 
 ### Multiple choice questions
 

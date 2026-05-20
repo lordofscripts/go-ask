@@ -121,9 +121,9 @@ func defineStates() *fsm.StateMachine[MyUserData] {
 	st1 := fsm.NewState(BuyData, "SD", nil, nil, false, func(sm fsm.IStateMachine) fsm.StateId {
 		q1 := ask.NewMultipleChoiceQuestion("Buy which DATA package?", []ask.InputSelection{
 			ask.NewInputSelection(0, "Cancel"),
-			ask.NewInputSelection(1, "3 days for $5"),
-			ask.NewInputSelection(2, "7 days for $6"),
-			ask.NewInputSelection(3, "10 days for $9"),
+			ask.NewInputSelection(1, "3 days for $5", float32(5.00)),
+			ask.NewInputSelection(2, "7 days for $6", float32(6.00)),
+			ask.NewInputSelection(3, "10 days for $9.50", float32(9.50)),
 			ask.NewInputSelection(4, "Want VOICE instead"),
 		})
 		choice := q1.Ask().AsInt()
@@ -134,9 +134,12 @@ func defineStates() *fsm.StateMachine[MyUserData] {
 		case 4:
 			nextState = BuyVoice
 		default:
-			costs := []float32{0, 5.0, 6.0, 9.0}
+			//costs := []float32{0, 5.0, 6.0, 9.5}
 			stateData := getStateData(sm)
-			stateData.Balance = costs[choice]
+			//stateData.Balance = costs[choice]
+			amount := (q1.GetTagValue()).(float32)
+			stateData.Balance = amount
+			txVoice("We will rob you $%.2f\n", amount)
 			nextState = FinalState
 		}
 		return nextState

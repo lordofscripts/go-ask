@@ -12,6 +12,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -44,6 +45,7 @@ type InputRequest[T NumberStringRune] struct {
 	Prompt  string
 	Default T
 	Value   T
+	accept  []T
 	tag     any
 }
 
@@ -52,18 +54,18 @@ type InputRequest[T NumberStringRune] struct {
  *-----------------------------------------------------------------*/
 
 // (ctor) request an integer value
-func NewIntInputRequest(prompt string, defval int) *InputRequest[int] {
-	return &InputRequest[int]{prompt, defval, 0, nil}
+func NewIntInputRequest(prompt string, defval int, accepts ...int) *InputRequest[int] {
+	return &InputRequest[int]{prompt, defval, 0, accepts, nil}
 }
 
 // (ctor) request a string value
-func NewStringInputRequest(prompt string, defval string) *InputRequest[string] {
-	return &InputRequest[string]{prompt, defval, "", nil}
+func NewStringInputRequest(prompt string, defval string, accepts ...string) *InputRequest[string] {
+	return &InputRequest[string]{prompt, defval, "", accepts, nil}
 }
 
 // (ctor) request a rune value
-func NewRuneInputRequest(prompt string, defval rune) *InputRequest[rune] {
-	return &InputRequest[rune]{prompt, defval, rune(0), nil}
+func NewRuneInputRequest(prompt string, defval rune, accepts ...rune) *InputRequest[rune] {
+	return &InputRequest[rune]{prompt, defval, rune(0), accepts, nil}
 }
 
 /* ----------------------------------------------------------------
@@ -83,7 +85,16 @@ func (r *InputRequest[T]) GetTagValue() any {
 // AsInt(), AsRune() or AsString() depending on the value type.
 // to retrieve the value immediately use Read() instead.
 func (r *InputRequest[T]) Ask() ICurious {
-	r.Read()
+	loopOver := true
+	for loopOver {
+		// read user input
+		r.Read()
+		if (len(r.accept) != 0 && slices.Contains(r.accept, r.Value)) ||
+			len(r.accept) == 0 {
+			loopOver = false
+		}
+	}
+
 	return r
 }
 
