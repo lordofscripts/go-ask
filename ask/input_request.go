@@ -44,6 +44,7 @@ type InputRequest[T NumberStringRune] struct {
 	Prompt  string
 	Default T
 	Value   T
+	tag     any
 }
 
 /* ----------------------------------------------------------------
@@ -52,22 +53,31 @@ type InputRequest[T NumberStringRune] struct {
 
 // (ctor) request an integer value
 func NewIntInputRequest(prompt string, defval int) *InputRequest[int] {
-	return &InputRequest[int]{prompt, defval, 0}
+	return &InputRequest[int]{prompt, defval, 0, nil}
 }
 
 // (ctor) request a string value
 func NewStringInputRequest(prompt string, defval string) *InputRequest[string] {
-	return &InputRequest[string]{prompt, defval, ""}
+	return &InputRequest[string]{prompt, defval, "", nil}
 }
 
 // (ctor) request a rune value
 func NewRuneInputRequest(prompt string, defval rune) *InputRequest[rune] {
-	return &InputRequest[rune]{prompt, defval, rune(0)}
+	return &InputRequest[rune]{prompt, defval, rune(0), nil}
 }
 
 /* ----------------------------------------------------------------
  *				P u b l i c		M e t h o d s
  *-----------------------------------------------------------------*/
+
+func (r *InputRequest[T]) SetTagValue(tag any) { // @audit adopt into ITagValue
+	r.tag = tag
+}
+
+// implements ITagValue
+func (r *InputRequest[T]) GetTagValue() any {
+	return r.tag
+}
 
 // ask for the value. To obtain the answer use any of Answer(),
 // AsInt(), AsRune() or AsString() depending on the value type.

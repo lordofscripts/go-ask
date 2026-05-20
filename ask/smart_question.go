@@ -1,7 +1,7 @@
 /* -----------------------------------------------------------------
  *					L o r d  O f   S c r i p t s (tm)
  *				  Copyright (C)2025 Dídimo Grimaldo T.
- *							   APP_NAME
+ *							   Go Ask
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  *
  *-----------------------------------------------------------------*/
@@ -90,6 +90,13 @@ func (q *SmartQuestion) Answer() any {
 
 func (q *SmartQuestion) Ask() ICurious {
 	return q.Question.Ask()
+}
+
+// this gets any Tag value associated with the question's answer,
+// not to be confused with the values returned by AsInt(), AsRune()
+// or AsString()
+func (q *SmartQuestion) GetTagValue() any {
+	return q.Question.GetTagValue()
 }
 
 func (q *SmartQuestion) AsInt() int {

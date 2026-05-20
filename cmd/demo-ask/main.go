@@ -69,20 +69,21 @@ func askPlainQuestions() {
 }
 
 func askMultipleChoice() {
-	fmt.Println("*** Multiple Choice (single) ***")
+	fmt.Println("*** Multiple Choice with value (single) ***")
 
 	question1 := ask.NewMultipleChoiceQuestion("Which one do you want?", []ask.InputSelection{
-		ask.NewInputSelection(0, "Default"),
-		ask.NewInputSelection(1, "One"),
-		ask.NewInputSelection(2, "Two"),
+		ask.NewInputSelection(0, "Default", 'A'), // the 3rd (tag) is optional
+		ask.NewInputSelection(1, "One", 'B'),
+		ask.NewInputSelection(2, "Two", 'C'),
 	})
 	question1.Ask()
-	fmt.Println("· Question #1: ", question1.AsInt())
+	fmt.Printf("· Question #1: %d (%c)", question1.AsInt(), question1.GetTagValue())
 
-	wants := ask.SelectOptions("Which one you want?", []ask.InputSelection{
-		{Number: 0, Text: "Default"},
-		{Number: 1, Text: "One"},
-		{Number: 2, Text: "Two"},
+	// in this example we have no tagged value, only the choice number
+	wants, _ := ask.SelectOptions("Which one you want?", []ask.InputSelection{
+		{Number: 0, Text: "Default", Tag: nil},
+		{Number: 1, Text: "One", Tag: nil},
+		{Number: 2, Text: "Two", Tag: nil},
 	})
 
 	fmt.Println("· User selected", wants)

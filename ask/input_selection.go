@@ -24,6 +24,7 @@ import (
 type InputSelection struct {
 	Number uint
 	Text   string
+	Tag    any
 }
 
 /* ----------------------------------------------------------------
@@ -34,11 +35,17 @@ type InputSelection struct {
  *				C o n s t r u c t o r s
  *-----------------------------------------------------------------*/
 
-// (ctor) a new (value-type) input selection.
-func NewInputSelection(nr uint, text string) InputSelection {
+// (ctor) a new (value-type) input selection. A single OPTIONAL tag
+// containing the value can be specified.
+func NewInputSelection(nr uint, text string, tags ...any) InputSelection {
+	var tag any = nil
+	if len(tags) > 0 {
+		tag = tags[0]
+	}
 	return InputSelection{
 		Number: nr,
 		Text:   text,
+		Tag:    tag,
 	}
 }
 
@@ -58,6 +65,10 @@ func (is InputSelection) Chosen() string {
 	return fmt.Sprintf("·%c %s", goask.ICON_WHITE_RIGHT, is.Text)
 }
 
+func (is InputSelection) GetTagValue() any {
+	return is.Tag
+}
+
 /* ----------------------------------------------------------------
  *				P r i v a t e	M e t h o d s
  *-----------------------------------------------------------------*/
@@ -69,12 +80,12 @@ func (is InputSelection) Chosen() string {
 // given the options, show the prompt and enumerate all the options.
 // then use stdin to ask the user until a valid option number is
 // selected.
-func SelectOptions(prompt string, options []InputSelection) int {
+func SelectOptions(prompt string, options []InputSelection) (int, any) {
 	if len(options) == 0 {
-		return -1
+		return -1, nil
 	}
 	if len(options) == 1 {
-		return int(options[0].Number)
+		return int(options[0].Number), options[0].GetTagValue()
 	}
 
 	// list of valid option numbers
@@ -114,13 +125,15 @@ func SelectOptions(prompt string, options []InputSelection) int {
 	}
 
 	selected := -1
+	var tag any = nil
 	for selected == -1 {
 		renderMenu()
 		if value := readSelection(); value > -1 && slices.Contains(valid, uint(value)) {
 			selected = value
+			tag = options[selected].GetTagValue()
 		}
 	}
 
 	fmt.Printf("·%c %d\n", goask.ICON_WHITE_RIGHT, selected)
-	return selected
+	return selected, tag
 }

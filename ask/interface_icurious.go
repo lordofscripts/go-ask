@@ -15,7 +15,13 @@ package ask
  *				I n t e r f a c e s
  *-----------------------------------------------------------------*/
 
+type ITagValue interface {
+	// get the Tag value associated with the instance (if any at all)
+	GetTagValue() any
+}
+
 type ICurious interface {
+	ITagValue
 	Ask() ICurious
 	Answer() any
 	AsInt() int

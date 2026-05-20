@@ -32,9 +32,9 @@ var _ ICurious = (*QuestionWithChoice)(nil)
  *-----------------------------------------------------------------*/
 
 type QuestionWithChoice struct {
-	Prompt  string
-	Choices []InputSelection
-	answer  int
+	Prompt   string
+	Choices  []InputSelection
+	answerNr int
 }
 
 /* ----------------------------------------------------------------
@@ -59,19 +59,19 @@ func NewMultipleChoiceQuestion(prompt string, choices []InputSelection) *Questio
 
 // implements ask.ICurious and returns the answer.
 func (q *QuestionWithChoice) Answer() any {
-	return q.answer
+	return q.answerNr
 }
 
 // implements ask.ICurious and uses stdin (console) to ask the
 // user to select a valid choice. It keeps on asking until a
 // valid option is chosen.
 func (q *QuestionWithChoice) Ask() ICurious {
-	q.answer = -1
+	q.answerNr = -1
 	if len(q.Choices) == 0 {
 		return q
 	}
 	if len(q.Choices) == 1 {
-		q.answer = int(q.Choices[0].Number)
+		q.answerNr = int(q.Choices[0].Number)
 		return q
 	}
 
@@ -119,25 +119,32 @@ func (q *QuestionWithChoice) Ask() ICurious {
 		}
 	}
 
-	q.answer = selected
+	q.answerNr = selected
 	fmt.Println(q.Choices[selected].Chosen())
 	return q
+}
+
+// If the input choices given in the constructor had a
+// Tag value, then this method would return the Tagged value
+// associated with the answer, else nil.
+func (q *QuestionWithChoice) GetTagValue() any {
+	return q.Choices[q.answerNr].GetTagValue()
 }
 
 // implements ask.ICurious and returns the value
 // as the chosen option number
 func (q *QuestionWithChoice) AsInt() int {
-	return q.answer
+	return q.answerNr
 }
 
 // implements ask.ICurious and returns the value
 // as a rune
 func (q *QuestionWithChoice) AsRune() rune {
-	return rune(strconv.Itoa(q.answer)[0])
+	return rune(strconv.Itoa(q.answerNr)[0])
 }
 
 // implements ask.ICurious and returns the text
 // of the chosen answer
 func (q *QuestionWithChoice) AsString() string {
-	return q.Choices[q.answer].Text
+	return q.Choices[q.answerNr].Text
 }
