@@ -130,7 +130,13 @@ func SelectOptions(prompt string, options []InputSelection) (int, any) {
 		renderMenu()
 		if value := readSelection(); value > -1 && slices.Contains(valid, uint(value)) {
 			selected = value
-			tag = options[selected].GetTagValue()
+			// sometimes the options are dynamic and their Number does not match the options[] index
+			for _, obj := range options {
+				if obj.Number == uint(value) {
+					tag = obj.GetTagValue()
+					break
+				}
+			}
 		}
 	}
 
